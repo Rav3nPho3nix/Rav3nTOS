@@ -17,9 +17,17 @@ services:
     stdin_open: true
     tty: true
 
-  build:
+  compile:
     <<: *base
     command: make
+
+  build:
+    <<: *base
+    command: make build
+
+  misra:
+    <<: *base
+    command: make misra
 
   clean:
     <<: *base
