@@ -22,7 +22,7 @@ if [[ -v "dockerfiles[$name]" ]]; then
     echo "Copy '$dockerfile' as 'Dockerfile'."
 
     # Copy the dockerfile in current directory
-    cp $dockerfile Dockerfile
+    cp $dockerfile.Dockerfile Dockerfile
 
     echo "Done."
 
