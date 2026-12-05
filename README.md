@@ -11,26 +11,49 @@ This RTOS is also a great way for me to understand deeply each scheduling algori
 Currently, my RTOS is in a really early stage, so every modification will only be done on the "software" version. It's much simplier since i can use every C standard library.
 
 # ToDo
+
+Project :
+- [X] Merge all #define in config.h
+- [X] Config file with static assertions
+- [X] Directory to store Dockerfiles
+- [X] Script to select Dockerfile to build depending on target platform
+<!-- - [ ] Automatic Makefile sources and headers files selection instead of manually specifying files to compile -->
+
+Kernel :
+- [X] Task structure
+- [X] Round robin (with priorities)
+- [X] Context switching interface
+- [X] Struct for task arguments
+- [X] Paused task
+- [X] Sleeping task
+- [X] Task yield
+- [X] Critical sections interface
+- [X] Modifying quantum value while running (for a task that yield for example)
+- [X] Semaphores interface
+- [ ] Communication between tasks
+- [ ] Random generation interface
+
+Simulation :
+- [X] Context switching implementation
+- [X] Critical sections implementation
+- [ ] Random generation implementation
+
+STM32H533RE :
 - [X] Linker
 - [X] Vector table
 - [X] Reset Handler
 - [X] USART
 - [X] SysTick
-- [X] Task structure
-- [X] Context switching
-- [X] Round robin (with priorities)
-- [X] Struct for task arguments
-- [X] Paused task
-- [X] Sleeping task
-- [X] Task yield
-- [X] Critical sections
-- [X] Merge all #define in config.h
-- [X] Modifying quantum value while running (for a task that yield for example)
-- [X] Semaphores
-- [ ] Config file with static assertions
-- [ ] Mutexes
-- [ ] Communication between tasks
-- [ ] Random
+- [X] Adding _putchar function implementation
+- [ ] USART driver modification
+- [ ] Context switching implementation
+- [ ] Critical sections implementation
+- [ ] Random generation implementation
+
+# #######
+# THIS DOCUMENTATION IS OUTDATED
+# CURRENTLY WRITING ONE
+# #######
 
 # Requirements
 - Docker
@@ -78,10 +101,12 @@ LD          # Linker
 ADD_CFLAGS  # Added flags depending on target architecture
 ```
 
-There are 3 ways to interact with the docker container :
+There are 5 ways to interact with the docker container :
 
-- **Compilation** : `docker compose run --rm build` (only execute `make`)
-- **Cleaning** : `docker compose run --rm clean` (only execute `make clean`)
+- **Compilation** : `docker compose run --rm compile` (execute `make compile`)
+- **MISRA C Analysis** : `docker compose run --rm misra` (execute `make misra`)
+- **Build** : `docker compose run --rm build` (execute `make build`, which execute MISRA C check then compilation)
+- **Cleaning** : `docker compose run --rm clean` (execute `make clean`)
 - **Entering** : `docker compose run --rm enter` (enter inside the docker container)
 
 **<em>Note : `docker compose` require `root` permissions to run. This means that the generated files from compilation (.elf & .o files) are own by `root`. You can delete the `./build` directory using `docker compose run --rm clean` or doing it 'by hands' using `root rm`.</em>** 
