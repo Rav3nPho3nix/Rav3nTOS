@@ -15,3 +15,5 @@ uint32_t arch_timer_get_tick() {
 void arch_timer_delay(uint32_t n) {
     systick_delay(n);
 }
+
+void arch_timer_start_quantum() {}
