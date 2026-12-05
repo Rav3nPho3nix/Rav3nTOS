@@ -59,3 +59,12 @@ vgcore.*
 
 # Dockerfile (copied with the 'docker.sh' script)
 Dockerfile
+
+# MISRA C rules
+scripts/misra_rules.txt
+
+# MISRA C report
+scripts/misra_report.txt
+
+# Dump files
+*.dump
